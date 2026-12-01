@@ -12,4 +12,10 @@ type result struct {
 	Frames []Frame `json:"frames"`
 	Notes  []Note  `json:"notes"`
 	CSV    []byte  `json:"csv"`
+
+	// Recording/channel context for the evidence player.
+	Channels int     `json:"channels"`
+	Rate     int     `json:"rate"`
+	Duration float64 `json:"duration"`
+	Marks    []Mark  `json:"marks"`
 }
