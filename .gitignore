@@ -1,3 +1,29 @@
+# Go binaries and build output
+/bin/
+/build/
 /dist/
-/*.exe
 /pitch-rail
+*.exe
+*.test
+
+# Go coverage and profiles
+coverage.out
+*.coverprofile
+*.prof
+*.pprof
+
+# Local environment settings
+.env
+.env.*
+*.env
+*.env.local
+.envrc
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+!.env.*.sample
+!.env.*.template
+
+# macOS metadata
+.DS_Store
