@@ -61,6 +61,18 @@ async function reset() {
     reportFor(error, id);
   }
 }
+async function resetSlowTrial() {
+  const id = ++revision;
+  try {
+    const input = await get('/api/slow-demo');
+    if (id === revision) {
+      set(input);
+      await process(input);
+    }
+  } catch (error) {
+    reportFor(error, id);
+  }
+}
 form.addEventListener('submit', event => {
   event.preventDefault();
   try {
@@ -70,6 +82,7 @@ form.addEventListener('submit', event => {
   }
 });
 byId('demo').addEventListener('click', reset);
+byId('slow-demo').addEventListener('click', resetSlowTrial);
 save.addEventListener('click', () => download('pitch-rail-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
-reset();
+resetSlowTrial();

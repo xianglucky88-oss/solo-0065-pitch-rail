@@ -13,3 +13,12 @@ export function run(input) {
     body: JSON.stringify(input)
   });
 }
+export function stretch(payload) {
+  return get('/api/stretch', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload)
+  });
+}
