@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>排练录音重建台</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <header>
+      <div class="shell">
+        <h1>排练录音重建台</h1>
+        <p>把同一采样时钟下的缓存与监听副本还原为可核对的排练录音：落点对齐、重叠改选、统一时间轴试听与逐帧来源下载。</p>
+        <p><a href="/">返回单声部音准台</a></p>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="toolbar">
+        <button id="proof-unique" type="button">载入三段校样（唯一落点）</button>
+        <button id="proof-periodic" type="button">载入周期对照校样（待核）</button>
+        <button id="csv" type="button" disabled>下载逐帧 CSV</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="layout">
+        <section aria-label="片段与对齐">
+          <h2>片段落点</h2>
+          <div id="clips"><p>尚未载入校样。</p></div>
+          <h2>重叠改选</h2>
+          <form id="choice-form" class="choice">
+            <label>区间起点（排练帧）<input id="choice-from" type="number" min="0" value="8000"></label>
+            <label>区间终点（排练帧，不含）<input id="choice-to" type="number" min="1" value="16000"></label>
+            <label>来源片段
+              <select id="choice-clip">
+                <option value="">缺录（无源帧）</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+              </select>
+            </label>
+            <button type="submit">确认改选</button>
+          </form>
+          <h2>待核落点确认</h2>
+          <form id="confirm-form" class="choice">
+            <label>片段 <input id="confirm-clip" value="B"></label>
+            <label>确认整帧起点 <input id="confirm-start" type="number"></label>
+            <button type="submit">确认落点</button>
+          </form>
+        </section>
+        <section aria-label="时间轴与试听">
+          <h2>统一时间轴</h2>
+          <p id="timeline-info"></p>
+          <div class="inline">
+            <label>从排练帧 <input id="listen-frame" type="number" min="0" value="12500" style="width:8rem"></label>
+            <button id="listen" type="button" disabled>从该位置试听</button>
+          </div>
+          <audio id="player" controls preload="metadata"></audio>
+          <h2>音符区间</h2>
+          <div id="notes" class="scroll"></div>
+          <h2>逐帧分析（含来源）</h2>
+          <div id="frames" class="scroll tall"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/rehearsal.js"></script>
+  </body>
+</html>

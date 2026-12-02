@@ -18,6 +18,17 @@
 
     `GET /api/demo` 获取完整示例输入；`POST /api/run` 接受相同 JSON 结构并返回处理结果。浏览器中的高级输入可以粘贴或载入该结构。所有处理状态在请求或页面中，重启服务无需迁移数据。
 
+## 排练录音重建台
+
+打开 `http://127.0.0.1:8165/rehearsal.html`（或主页顶部链接），把同一采样时钟下的缓存与监听副本还原为可核对的排练录音。内置三段 8 kHz 单声道 PCM16 校样，按 10 毫秒帧间隔核对：
+
+- `POST /api/rehearsal/proof`（`{"mode":"unique"}` 或 `{"mode":"periodic"}`）生成校样并对齐。共同原声只支持一个整帧落点时片段直接定位；严格每 8 帧重复的周期对照同时支持多个落点，片段进入“待核”，确认前不能覆盖其他录音，已有落点的素材仍按原位置使用。
+- `POST /api/rehearsal/{id}/confirm` 确认待核片段的整帧起点（必须落在可能范围内）。
+- `POST /api/rehearsal/{id}/choice` 在重叠处改选来源；只允许已落点片段覆盖，空来源表示该区间缺录。
+- `GET /api/rehearsal/{id}/listen?frame=N` 从指定排练帧按当前选源渲染 WAV；暂停位置确认改选后，用同一排练帧即可继续听。试听、音高结果与逐帧下载共用同一版选源。
+- `GET /api/rehearsal/{id}/frames.csv` 下载逐帧结果：有原声的分析帧中心标注来源片段与该段零基帧号；录到的静音保留来源但无音高；缺录处没有源帧、来源列留空。缺录只让时间轴照常推进，音符不会跨过缺录段。
+
+
 ## 平台
 
 Linux、macOS 与 Windows 上均可直接运行 `go build .`。如果从其他系统为 Linux x86-64 创建可执行文件，可在 POSIX Shell 中执行 `CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build .`。同一源码支持 ARM64，把 `GOARCH` 改为 `arm64` 即可。
