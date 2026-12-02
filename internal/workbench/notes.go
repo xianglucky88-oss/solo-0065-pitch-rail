@@ -7,6 +7,12 @@ type Note struct {
 	Bias   float64 `json:"bias"`
 	Spread float64 `json:"spread"`
 	Frames int     `json:"frames"`
+	// Hz 是该音符来自干净证据的实测频率。
+	Hz *float64 `json:"hz,omitempty"`
+	// Confidence 是音符级可信度。
+	Confidence float64 `json:"confidence,omitempty"`
+	// Status 固定为 confirmed；证据不足的候选段进入 Regions 而不是 Notes。
+	Status string `json:"status,omitempty"`
 }
 
 func intervals(frames []Frame, hop float64) []Note {
@@ -23,7 +29,16 @@ func intervals(frames []Frame, hop float64) []Note {
 		}
 		if at-i >= 3 {
 			bias, spread := dispersion(frames[i:at])
-			out = append(out, Note{noteName(*a.MIDINote), a.Time - hop/2, frames[at-1].Time + hop/2, bias, spread, at - i})
+			midi := *a.MIDINote
+			out = append(out, Note{
+				Label:  noteName(midi),
+				Start:  a.Time - hop/2,
+				End:    frames[at-1].Time + hop/2,
+				Bias:   bias,
+				Spread: spread,
+				Frames: at - i,
+				Status: "confirmed",
+			})
 		}
 	}
 	return out

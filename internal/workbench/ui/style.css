@@ -154,6 +154,71 @@ output {
   font-variant-numeric:tabular-nums;
 }
 
+audio {
+  width:100%;
+  margin:.5rem 0 .25rem;
+}
+
+.hint {
+  color:#c6d0cc;
+  font-size:.92rem;
+  margin:.5rem 0 0;
+}
+
+.note-play {
+  font-weight:700;
+  color:var(--accent);
+  background:transparent;
+  border-color:transparent;
+  padding:.15em .4em;
+  border-radius:.35rem;
+}
+
+.note-play:hover,
+.note-play.active {
+  background:#22383f;
+  border-color:var(--accent);
+}
+
+.note-play:focus-visible,
+.range-play:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.evidence-card {
+  margin-top:.8rem;
+  padding:.8rem 1rem;
+  border:1px solid #8a6d3b;
+  border-left:4px solid #e0b35c;
+  border-radius:.5rem;
+  background:#241f16;
+}
+
+.evidence-title {
+  font-weight:700;
+  color:#f0cf8e;
+  margin:0 0 .3rem;
+}
+
+.evidence-card p {
+  margin:.25rem 0 .6rem;
+}
+
+.range-play {
+  color:#1d1a10;
+  background:#e0b35c;
+  border-color:#e0b35c;
+  font-weight:700;
+  margin-right:.6rem;
+}
+
+.range-play:hover,
+.range-play.active {
+  background:#f0cf8e;
+  border-color:#f0cf8e;
+}
+
 @media(max-width:760px) {
   .layout {
     grid-template-columns:1fr;

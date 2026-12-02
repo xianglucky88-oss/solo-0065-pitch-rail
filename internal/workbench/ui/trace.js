@@ -1,5 +1,5 @@
 import { element } from './dom.js';
-export function trace(frames) {
+export function trace(frames, duration) {
   const canvas = element('canvas');
   canvas.width = 840;
   canvas.height = 290;
@@ -8,7 +8,7 @@ export function trace(frames) {
   const voiced = frames.filter(f => f.hz !== null);
   const low = Math.min(...voiced.map(f => Math.log2(f.hz))),
     high = Math.max(...voiced.map(f => Math.log2(f.hz)));
-  const t = frames.at(-1)?.time || 1;
+  const t = duration || frames.at(-1)?.time || 1;
   ctx.strokeStyle = '#4a6570';
   ctx.strokeRect(42, 20, 780, 225);
   ctx.fillStyle = '#c7dce5';

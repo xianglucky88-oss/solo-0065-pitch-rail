@@ -6,14 +6,16 @@ export const fields = [{
   step: 0.1
 }, {
   key: 'low',
-  label: '最低频率 (Hz)',
-  min: 55,
-  max: 400
+  label: '最低频率 (Hz，宽音域可填 32.7 / C1)',
+  min: 25,
+  max: 2000,
+  step: 0.1
 }, {
   key: 'high',
   label: '最高频率 (Hz)',
-  min: 100,
-  max: 1500
+  min: 60,
+  max: 4000,
+  step: 1
 }, {
   key: 'threshold',
   label: '最低可信度',
@@ -22,7 +24,8 @@ export const fields = [{
   step: 0.01
 }, {
   key: 'hopMs',
-  label: '帧间隔 (ms)',
+  label: '帧间隔 (ms，验收用 40)',
   min: 10,
-  max: 40
+  max: 40,
+  step: 1
 }];

@@ -6,21 +6,13 @@ type Frame struct {
 	MIDINote   *int     `json:"midi"`
 	Cents      *float64 `json:"cents"`
 	Confidence float64  `json:"confidence"`
+	// Status 为 voiced（本格有音高判定）、silence（本格为静音）或
+	// insufficient（落在证据不足的候选段内，不给音高）。
+	Status string `json:"status,omitempty"`
+	// EvidenceMs 是本格判定实际使用的干净证据长度（毫秒）。
+	EvidenceMs float64 `json:"evidenceMs,omitempty"`
 }
 
 func analyze(samples []float64, r request) []Frame {
-	starts := windowStarts(len(samples), r.HopMS*analysisRate/1000)
-	out := make([]Frame, 0, len(starts))
-	for _, at := range starts {
-		hz, confidence := estimate(samples[at:at+frameSize], r)
-		f := Frame{Time: float64(at+frameSize/2) / analysisRate, Confidence: confidence}
-		if hz > 0 {
-			m, c := tuning(hz, r.A4)
-			f.Hz = &hz
-			f.MIDINote = &m
-			f.Cents = &c
-		}
-		out = append(out, f)
-	}
-	return out
+	return plan(samples, r).Frames
 }
