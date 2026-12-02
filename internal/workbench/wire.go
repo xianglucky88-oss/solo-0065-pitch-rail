@@ -11,5 +11,6 @@ type request struct {
 type result struct {
 	Frames []Frame `json:"frames"`
 	Notes  []Note  `json:"notes"`
+	Cuts   []Cut   `json:"cuts"`
 	CSV    []byte  `json:"csv"`
 }

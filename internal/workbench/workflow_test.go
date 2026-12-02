@@ -30,8 +30,11 @@ func TestHTTPWorkflow(t *testing.T) {
 	if err := json.NewDecoder(response.Body).Decode(&out); err != nil {
 		t.Fatal(err)
 	}
-	if len(out.Frames) < 65 || len(out.Notes) != 2 || out.Notes[0].Label != "A4" || out.Notes[1].Label != "G4" || !bytes.HasPrefix(out.CSV, []byte("seconds,hz,")) {
+	if len(out.Frames) < 65 || len(out.Notes) != 3 || out.Notes[0].Label != "A4" || out.Notes[1].Label != "A4" || out.Notes[2].Label != "A4" || !bytes.HasPrefix(out.CSV, []byte("seconds,hz,")) {
 		t.Fatalf("unexpected notes: %+v", out.Notes)
+	}
+	if len(out.Cuts) != 1 || !out.Cuts[0].Applied || out.Cuts[0].Time < 2.37 || out.Cuts[0].Time > 2.43 {
+		t.Fatalf("unexpected cuts: %+v", out.Cuts)
 	}
 	bad := httptest.NewRecorder()
 	handler.ServeHTTP(bad, httptest.NewRequest(http.MethodPost, "/api/run", bytes.NewBufferString(`{"unexpected":true}`)))
