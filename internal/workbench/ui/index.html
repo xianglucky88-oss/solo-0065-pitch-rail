@@ -10,12 +10,16 @@
     <header>
       <div class="shell">
         <h1>音高轨 · 单声部音准台</h1>
-        <p>从独奏或哼唱提取可复听的音高曲线，按音符检查偏差和颤动。</p>
+        <p>从独奏或哼唱提取可复听的音高曲线，也可把同一练习的两遍独奏并排复听。</p>
       </div>
     </header>
     <main class="shell">
+      <nav class="tabs" aria-label="工作模式">
+        <button type="button" data-mode="single" aria-pressed="true">单遍测量</button>
+        <button type="button" data-mode="pair" aria-pressed="false">两遍对照</button>
+      </nav>
       <div class="toolbar">
-        <button id="demo" type="button">载入演示</button>
+        <button id="demo" type="button">载入单遍演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
@@ -26,7 +30,32 @@
           <div id="asset">
             <label>载入 PCM16 WAV<input type="file" accept=".wav,audio/wav" id="media"></label>
           </div>
-          <details>
+          <div id="pairasset" hidden>
+            <h3>两遍独立录音</h3>
+            <div class="inline">
+              <button id="pair-phrase" type="button">短句示例</button>
+              <button id="pair-control" type="button">无 E5 对照</button>
+            </div>
+            <p class="hint">示例与真录音都可用下面的高级 JSON 直接运行。</p>
+            <label>
+              两遍请求 JSON
+              <textarea id="pairrequest" rows="12" spellcheck="false"></textarea>
+            </label>
+            <div class="inline">
+              <button id="pair-json" type="button">按 JSON 运行</button>
+            </div>
+            <details>
+              <summary>用两段 WAV 替换示例的 takes</summary>
+              <label>第一遍 WAV<input type="file" accept=".wav,audio/wav" id="media-a"></label>
+              <label>第一遍基准 A4 (Hz)<input type="number" id="a4-a" value="440" min="400" max="480" step="0.1"></label>
+              <label>第二遍 WAV<input type="file" accept=".wav,audio/wav" id="media-b"></label>
+              <label>第二遍基准 A4 (Hz)<input type="number" id="a4-b" value="440" min="400" max="480" step="0.1"></label>
+              <div class="inline">
+                <button id="pair-run" type="button">用这两段录音对照</button>
+              </div>
+            </details>
+          </div>
+          <details id="singlejson">
             <summary>高级 JSON 输入</summary>
             <label>
               处理请求

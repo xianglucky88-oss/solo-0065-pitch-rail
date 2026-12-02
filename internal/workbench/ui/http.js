@@ -13,3 +13,13 @@ export function run(input) {
     body: JSON.stringify(input)
   });
 }
+
+export function runPair(input) {
+  return get('/api/pair', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(input)
+  });
+}
