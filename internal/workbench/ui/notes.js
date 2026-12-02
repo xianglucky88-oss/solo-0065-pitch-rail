@@ -1,5 +1,6 @@
 import { element } from './dom.js';
 import { table } from './table.js';
+import { playRange } from './segment.js';
 export function notes(data, audio) {
   const box = element('div');
   box.append(element('h3', '连续音符'));
@@ -11,8 +12,8 @@ export function notes(data, audio) {
   for (const [i, row] of Array.from(summary.querySelectorAll('tbody tr')).entries()) {
     const jump = element('button', data[i].label);
     jump.addEventListener('click', () => {
-      audio.currentTime = data[i].start;
-      audio.play().catch(() => {});
+      // 只播放该常规音符区间，到 end 即停。
+      playRange(audio, data[i].start, data[i].end);
     });
     row.cells[0].replaceChildren(jump);
   }

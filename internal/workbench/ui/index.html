@@ -16,6 +16,7 @@
     <main class="shell">
       <div class="toolbar">
         <button id="demo" type="button">载入演示</button>
+        <button id="bend-proof" type="button">载入推弦校样</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
@@ -23,6 +24,13 @@
       <div class="layout">
         <section aria-label="输入">
           <form id="controls"></form>
+          <div class="mode-switch">
+            <label class="mode-toggle">
+              <input type="checkbox" id="bend-mode">
+              <span>推弦复核模式</span>
+            </label>
+            <p class="mode-hint">用独立细帧在原录音上标出一次连续推弦的起点、最高点和回到原音的位置，按推弦前稳定音报告最高偏移；弯音段不计入该音稳定音准，另起的短音即使同音高也单独复听。</p>
+          </div>
           <div id="asset">
             <label>载入 PCM16 WAV<input type="file" accept=".wav,audio/wav" id="media"></label>
           </div>

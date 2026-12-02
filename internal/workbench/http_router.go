@@ -16,7 +16,13 @@ func Handler() http.Handler {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/demo", func(w http.ResponseWriter, r *http.Request) { reply(w, http.StatusOK, demo()) })
+	mux.HandleFunc("GET /api/bend-proof", func(w http.ResponseWriter, r *http.Request) {
+		reply(w, http.StatusOK, bendProofRequest())
+	})
 	mux.HandleFunc("POST /api/run", runHTTP)
+	mux.HandleFunc("POST /api/bend-review", runBendReviewHTTP)
+	mux.HandleFunc("POST /api/bend", runBendReviewHTTP)
+	mux.HandleFunc("POST /api/review", runBendReviewHTTP)
 	mux.Handle("GET /", http.FileServer(http.FS(ui)))
 	return mux
 }
