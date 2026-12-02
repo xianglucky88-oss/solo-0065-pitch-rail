@@ -159,3 +159,102 @@ output {
     grid-template-columns:1fr;
   }
 }
+
+.listen {
+  border:1px solid #43555a;
+  border-radius:.6rem;
+  padding:1rem;
+  margin-block:1rem;
+  background:#132126;
+  min-width:0;
+}
+
+.listen h3 {
+  margin-top:0;
+  margin-bottom:.4rem;
+}
+
+.listen-intro,.listen-status,.listen-hint {
+  color:#c6d0cc;
+  font-size:.92rem;
+}
+
+.listen-status {
+  margin-block:.6rem;
+}
+
+.listen-transport {
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  flex-wrap:wrap;
+  margin-block:.6rem;
+}
+
+.listen-time {
+  font-variant-numeric:tabular-nums;
+  min-width:8.5em;
+}
+
+.listen-seek {
+  flex:1;
+  min-width:10rem;
+  accent-color:var(--accent);
+}
+
+.listen-controls {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin-block:.4rem;
+}
+
+.listen-modes {
+  display:flex;
+  gap:.4rem;
+  flex-wrap:wrap;
+}
+
+.listen-mode-btn[aria-pressed="true"] {
+  background:var(--accent);
+  color:#102021;
+  font-weight:700;
+  border-color:var(--accent);
+}
+
+.listen-toggle {
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  margin:0;
+}
+
+.listen-toggle input {
+  width:1.1rem;
+  height:1.1rem;
+  accent-color:var(--accent);
+}
+
+.listen-canvas-wrap {
+  margin-block:.5rem;
+}
+
+.listen-canvas-wrap canvas {
+  touch-action:none;
+  cursor:crosshair;
+}
+
+.listen-export {
+  display:flex;
+  align-items:center;
+  gap:.7rem;
+  flex-wrap:wrap;
+  margin-top:.5rem;
+}
+
+.ref-switch {
+  width:1.1rem;
+  height:1.1rem;
+  accent-color:var(--accent);
+}

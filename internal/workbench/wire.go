@@ -9,7 +9,13 @@ type request struct {
 	HopMS     int     `json:"hopMs"`
 }
 type result struct {
-	Frames []Frame `json:"frames"`
-	Notes  []Note  `json:"notes"`
-	CSV    []byte  `json:"csv"`
+	Frames       []Frame            `json:"frames"`
+	Notes        []Note             `json:"notes"`
+	CSV          []byte             `json:"csv"`
+	A4           float64            `json:"a4"`
+	Rate         int                `json:"rate"`
+	Channels     int                `json:"channels"`
+	Duration     float64            `json:"duration"`
+	Reference    []ReferenceSegment `json:"reference"`
+	ReferenceWAV []byte             `json:"referenceWav"`
 }

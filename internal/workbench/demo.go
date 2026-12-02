@@ -3,7 +3,7 @@ package workbench
 import "math"
 
 func demo() request {
-	const rate = 8000
+	const rate = 44100
 	samples := make([]int16, rate*2)
 	phase := 0.0
 	for i := range samples {

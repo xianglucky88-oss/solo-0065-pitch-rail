@@ -7,9 +7,11 @@ type Note struct {
 	Bias   float64 `json:"bias"`
 	Spread float64 `json:"spread"`
 	Frames int     `json:"frames"`
+	MIDI   int     `json:"midi"`
+	RefHz  float64 `json:"refHz"`
 }
 
-func intervals(frames []Frame, hop float64) []Note {
+func intervals(frames []Frame, hop, a4 float64) []Note {
 	out := []Note{}
 	for at := 0; at < len(frames); {
 		a := frames[at]
@@ -23,7 +25,16 @@ func intervals(frames []Frame, hop float64) []Note {
 		}
 		if at-i >= 3 {
 			bias, spread := dispersion(frames[i:at])
-			out = append(out, Note{noteName(*a.MIDINote), a.Time - hop/2, frames[at-1].Time + hop/2, bias, spread, at - i})
+			out = append(out, Note{
+				Label:  noteName(*a.MIDINote),
+				Start:  a.Time - hop/2,
+				End:    frames[at-1].Time + hop/2,
+				Bias:   bias,
+				Spread: spread,
+				Frames: at - i,
+				MIDI:   *a.MIDINote,
+				RefHz:  targetHz(*a.MIDINote, a4),
+			})
 		}
 	}
 	return out
