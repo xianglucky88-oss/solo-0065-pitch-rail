@@ -1,0 +1,11 @@
+{
+  "name": "pitch-rail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "音高轨 · 单声部音准台（Go 标准库 + 原生 ES Modules 前端）",
+  "scripts": {
+    "check:plan": "node scripts/check_play_plan.mjs",
+    "check:js": "node --check internal/workbench/ui/app.js && node --check internal/workbench/ui/handover.js && node --check internal/workbench/ui/review_player.js && node --check internal/workbench/ui/play_plan.js && node --check internal/workbench/ui/track_view.js && node --check internal/workbench/ui/pcm_codec.js && node --check internal/workbench/ui/handover_api.js"
+  }
+}

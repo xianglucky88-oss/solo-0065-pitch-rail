@@ -3,45 +3,122 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>音高轨 · 单声部音准台</title>
+    <title>音高轨 · 单声部音准台 · 选窗交接复测</title>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <header>
       <div class="shell">
         <h1>音高轨 · 单声部音准台</h1>
-        <p>从独奏或哼唱提取可复听的音高曲线，按音符检查偏差和颤动。</p>
+        <p>从独奏或哼唱提取可复听的音高曲线，按音符检查偏差和颤动；把疑似错判的音高帧选窗打包，交给另一位老师只凭交接件复测。</p>
       </div>
     </header>
     <main class="shell">
-      <div class="toolbar">
-        <button id="demo" type="button">载入演示</button>
-        <button form="controls" id="run">运行处理</button>
-        <button id="save" type="button" disabled>下载结果</button>
-        <span id="status" role="status"></span>
+      <nav class="tabs" role="tablist" aria-label="工作台视图">
+        <button id="tab-analysis" class="tab active" type="button" role="tab" aria-selected="true">音高分析台</button>
+        <button id="tab-handover" class="tab" type="button" role="tab" aria-selected="false">交接选窗 · 接手复测</button>
+      </nav>
+
+      <div id="view-analysis">
+        <div class="toolbar">
+          <button id="demo" type="button">载入演示</button>
+          <button form="controls" id="run">运行处理</button>
+          <button id="save" type="button" disabled>下载结果</button>
+          <span id="status" role="status"></span>
+        </div>
+        <div class="layout">
+          <section aria-label="输入">
+            <form id="controls"></form>
+            <div id="asset">
+              <label>载入 PCM16 WAV<input type="file" accept=".wav,audio/wav" id="media"></label>
+            </div>
+            <details>
+              <summary>高级 JSON 输入</summary>
+              <label>
+                处理请求
+                <textarea id="request" rows="10" spellcheck="false"></textarea>
+              </label>
+              <label>
+                载入请求文件
+                <input type="file" id="json-file" accept=".json,application/json">
+              </label>
+            </details>
+          </section>
+          <section id="result" aria-label="处理结果" aria-live="polite">
+            <p>等待处理结果</p>
+          </section>
+        </div>
       </div>
-      <div class="layout">
-        <section aria-label="输入">
-          <form id="controls"></form>
-          <div id="asset">
-            <label>载入 PCM16 WAV<input type="file" accept=".wav,audio/wav" id="media"></label>
+
+      <section id="view-handover" hidden aria-label="交接选窗与接手复测">
+        <div class="handover-grid">
+          <div class="panel" id="sender-panel">
+            <h2>发件台 · 在音高台选窗</h2>
+            <p class="hint">先在“音高分析台”载入 44.1 kHz 双声道 PCM16 WAV、设好帧间隔并运行；然后在这里按中心时间加窗，或勾选“曲线点选”后回到曲线上点帧。主件只含当次设置、原时间位置和重做所选窗必需的原采样率/原声道样本。</p>
+            <div id="sender-context" class="context" role="status">尚未读取当前设置</div>
+            <div class="pick-row">
+              <label class="grow">中心时间（秒，如 1.231）
+                <input id="pick-center" type="number" step="0.001" min="0" placeholder="1.231">
+              </label>
+              <button id="add-center" type="button">添加所选窗</button>
+              <label class="check"><input type="checkbox" id="pick-mode"> 曲线点选模式</label>
+            </div>
+            <div id="selected-windows" class="selected-list"></div>
+            <div class="send-row">
+              <button id="build-main" class="primary" type="button">生成并下载交接主件</button>
+              <button id="sender-scenario" type="button">载入核对场景录音</button>
+            </div>
+            <div class="recovery-box">
+              <h3>单独另存恢复件（比所选 PCM 小）</h3>
+              <label>补回的零基源采样帧位置（逗号分隔，区间用 53978..55345）
+                <input id="recovery-positions" type="text" placeholder="54000">
+              </label>
+              <div class="send-row">
+                <button id="fill-shared" type="button">填入多窗共用帧区间</button>
+                <button id="export-recovery" type="button">另存恢复件</button>
+              </div>
+            </div>
+            <div id="sender-baseline"></div>
+            <div id="sender-status" class="status-line" role="status"></div>
           </div>
-          <details>
-            <summary>高级 JSON 输入</summary>
-            <label>
-              处理请求
-              <textarea id="request" rows="10" spellcheck="false"></textarea>
-            </label>
-            <label>
-              载入请求文件
-              <input type="file" id="json-file" accept=".json,application/json">
-            </label>
-          </details>
-        </section>
-        <section id="result" aria-label="处理结果" aria-live="polite">
-          <p>等待处理结果</p>
-        </section>
-      </div>
+
+          <div class="panel" id="receiver-panel">
+            <h2>接手复测台 · 只凭交接件重算</h2>
+            <p class="hint">载入老师发来的主件 JSON 后，所有窗都会用主件自带样本按当次设置实际重算；缺设置或缺样本的窗会被标出。恢复件只更新证据状态，连续复听仍需你点“继续”。</p>
+            <div class="file-row">
+              <label class="grow">交接主件
+                <input type="file" id="main-file" accept=".json,application/json">
+              </label>
+              <label class="grow">恢复件（可选）
+                <input type="file" id="recovery-file" accept=".json,application/json">
+              </label>
+            </div>
+            <div class="button-row">
+              <button id="load-main-btn" type="button">选择主件载入</button>
+              <button id="apply-rec-btn" type="button">应用已选恢复件</button>
+            </div>
+            <details class="scenario-details" open>
+              <summary>核对脚本一键场景（44.1 kHz 立体声 · 17 ms · 中心 1.231/1.248/6.841 s）</summary>
+              <div class="button-row wrap">
+                <button id="scenario-complete" type="button">完整主件</button>
+                <button id="scenario-missing-shared" type="button">缺共用帧 54000</button>
+                <button id="scenario-missing-exclusive" type="button">缺独占帧 301000</button>
+                <button id="scenario-wrong-rec" type="button">给错批恢复件</button>
+                <button id="scenario-correct-rec" type="button">给正确恢复件</button>
+              </div>
+            </details>
+            <div id="review-status" class="status-line" role="status" aria-live="polite"></div>
+            <div id="window-cards" class="window-cards"></div>
+            <div class="listen-bar">
+              <button id="continuous-play" class="primary" type="button" disabled>开始连续复听</button>
+              <span id="play-state" class="play-state">未载入主件</span>
+              <span id="play-position" class="play-position">原录音时间 –</span>
+            </div>
+            <canvas id="listen-track" width="840" height="150" aria-label="原录音时间轴与复听断点"></canvas>
+            <p class="hint">一轮复听从最早所选窗起点开始，只听选中的原声，重叠样本只听一次；最早的已选缺样位置是断点，断点前完好原声仍可听到。单独点听证据完好的窗到末尾即停，不会挪动连续复听断点。复听始终使用原采样率与原声道，位置显示原录音时间。</p>
+          </div>
+        </div>
+      </section>
     </main>
     <script type="module" src="/app.js"></script>
   </body>

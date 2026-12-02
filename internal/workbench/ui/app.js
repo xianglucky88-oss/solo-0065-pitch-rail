@@ -5,6 +5,7 @@ import { status } from './status.js';
 import { download } from './download.js';
 import { present } from './result.js';
 import { bindAsset } from './asset.js';
+import { initHandover } from './handover.js';
 const byId = id => document.getElementById(id);
 const form = byId('controls');
 const save = byId('save');
@@ -42,6 +43,7 @@ async function process(input) {
       set(replacement);
       return process(replacement);
     });
+    handover.noteAnalysis(data, input);
     output = data;
     save.disabled = false;
     message('处理完成');
@@ -72,4 +74,11 @@ form.addEventListener('submit', event => {
 byId('demo').addEventListener('click', reset);
 save.addEventListener('click', () => download('pitch-rail-result.json', JSON.stringify(output, null, 2)));
 bindAsset(byId('asset'), edit.read, set, process, report);
+const handover = initHandover({
+  readInput: () => edit.read(),
+  loadInput: async value => {
+    set(value);
+    await process(value);
+  },
+});
 reset();
