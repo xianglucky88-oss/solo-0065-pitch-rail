@@ -9,7 +9,8 @@ type request struct {
 	HopMS     int     `json:"hopMs"`
 }
 type result struct {
-	Frames []Frame `json:"frames"`
-	Notes  []Note  `json:"notes"`
-	CSV    []byte  `json:"csv"`
+	Frames []Frame       `json:"frames"`
+	Notes  []Note        `json:"notes"`
+	CSV    []byte        `json:"csv"`
+	Review *ReviewReport `json:"review,omitempty"`
 }

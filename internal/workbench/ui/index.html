@@ -10,16 +10,32 @@
     <header>
       <div class="shell">
         <h1>音高轨 · 单声部音准台</h1>
-        <p>从独奏或哼唱提取可复听的音高曲线，按音符检查偏差和颤动。</p>
+        <p>从独奏或哼唱提取可复听的音高曲线；单声部复核模式把录音区分为可信单唱、已确认双声与证据不足待核，短暂混入的伴唱不再被算成单声音准。</p>
       </div>
     </header>
     <main class="shell">
       <div class="toolbar">
-        <button id="demo" type="button">载入演示</button>
+        <div class="mode-switch" role="group" aria-label="分析模式">
+          <button type="button" id="mode-review" class="mode-btn active" aria-pressed="true">单声部复核</button>
+          <button type="button" id="mode-classic" class="mode-btn" aria-pressed="false">经典音高轨</button>
+        </div>
+        <button id="demo" type="button">载入经典演示</button>
         <button form="controls" id="run">运行处理</button>
         <button id="save" type="button" disabled>下载结果</button>
         <span id="status" role="status"></span>
       </div>
+      <section class="proof-bar" aria-label="单声道校样验收">
+        <div class="proof-bar-head">
+          <strong>单声道校样验收</strong>
+          <span>基准 A4=440 Hz · 基频 180–700 Hz · 帧间隔 20 ms（点击即载入并复核）</span>
+        </div>
+        <div class="proof-buttons" id="proof-buttons">
+          <button type="button" data-proof="main">主校样 · 双声交换</button>
+          <button type="button" data-proof="control-strength">对照一 · 纯单唱强弱</button>
+          <button type="button" data-proof="control-blip">对照二 · 20 ms 混入</button>
+          <button type="button" data-proof="control-timbre">对照三 · 音色变化待核</button>
+        </div>
+      </section>
       <div class="layout">
         <section aria-label="输入">
           <form id="controls"></form>

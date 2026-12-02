@@ -4,7 +4,13 @@ import { fileLink } from './download.js';
 import { trace } from './trace.js';
 import { player } from './player.js';
 import { notes } from './notes.js';
-export function present(target, data, input) {
+import { presentReview } from './review.js';
+
+export function present(target, data, input, options = {}) {
+  if (options.mode === 'review' && data.review) {
+    presentReview(target, data, input, options.context || {});
+    return;
+  }
   const audio = player(input.wav);
   target.replaceChildren(element('h2', '音高轨迹'), trace(data.frames), audio, notes(data.notes, audio), fileLink('pitch.csv', data.csv, 'text/csv', '下载逐帧 CSV'));
   const inspect = element('details');
