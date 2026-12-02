@@ -11,7 +11,7 @@ export function notes(data, audio) {
   for (const [i, row] of Array.from(summary.querySelectorAll('tbody tr')).entries()) {
     const jump = element('button', data[i].label);
     jump.addEventListener('click', () => {
-      audio.currentTime = data[i].start;
+      audio.seekToSample(data[i].sourceStart);
       audio.play().catch(() => {});
     });
     row.cells[0].replaceChildren(jump);

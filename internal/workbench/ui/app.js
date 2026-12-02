@@ -1,5 +1,6 @@
 import { get, run } from './http.js';
 import { mount } from './form.js';
+import { mountCalibration } from './calibration.js';
 import { editor } from './request.js';
 import { status } from './status.js';
 import { download } from './download.js';
@@ -22,9 +23,20 @@ const setFields = mount(form, (key, value) => {
   }
 });
 const edit = editor(byId('request'), byId('json-file'), setFields, report);
+const syncCalibration = mountCalibration(byId('calibration'), patch => {
+  try {
+    edit.write({
+      ...edit.read(),
+      ...patch
+    });
+  } catch (error) {
+    report(error);
+  }
+}, report);
 const set = value => {
   edit.write(value);
   setFields(value);
+  syncCalibration(value);
 };
 let output,
   revision = 0;

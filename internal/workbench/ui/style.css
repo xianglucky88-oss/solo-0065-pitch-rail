@@ -150,6 +150,40 @@ a {
   color:#ffb9a7;
 }
 
+.calibration {
+  border-top:1px solid #43555a;
+  padding-top:.7rem;
+  margin-bottom:.8rem;
+}
+
+.anchor-rows {
+  display:grid;
+  gap:.4rem;
+  margin-block:.6rem;
+}
+
+.anchor-row {
+  display:flex;
+  gap:.4rem;
+  align-items:center;
+}
+
+.anchor-row input {
+  flex:1;
+}
+
+.anchor-row button {
+  flex:0 0 auto;
+}
+
+.calibration-summary h4 {
+  margin:.8rem 0 .4rem;
+}
+
+.calibration-summary {
+  margin-bottom:.8rem;
+}
+
 output {
   font-variant-numeric:tabular-nums;
 }

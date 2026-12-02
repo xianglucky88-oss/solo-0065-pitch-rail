@@ -19,5 +19,5 @@ func demo() request {
 		}
 		samples[i] = int16(envelope * 11000 * (math.Sin(phase) + .26*math.Sin(2*phase)))
 	}
-	return request{wave(samples, rate), 440, 80, 900, .74, 20}
+	return request{WAV: wave(samples, rate), A4: 440, Low: 80, High: 900, Threshold: .74, HopMS: 20}
 }
