@@ -10,15 +10,22 @@ type Note struct {
 }
 
 func intervals(frames []Frame, hop float64) []Note {
+	return intervalsGapped(frames, hop, nil)
+}
+
+// intervalsGapped 与 intervals 同规则，但 gapIndex 中的帧会强制断开音符，
+// 使缺口两侧的同名音分成两个区间；gapIndex 为空时与离线分段逐字相同。
+func intervalsGapped(frames []Frame, hop float64, gapIndex map[int]bool) []Note {
 	out := []Note{}
 	for at := 0; at < len(frames); {
 		a := frames[at]
-		i := at
-		at++
-		if a.MIDINote == nil {
+		if a.MIDINote == nil || gapIndex[at] {
+			at++
 			continue
 		}
-		for at < len(frames) && frames[at].MIDINote != nil && *frames[at].MIDINote == *a.MIDINote {
+		i := at
+		at++
+		for at < len(frames) && frames[at].MIDINote != nil && !gapIndex[at] && *frames[at].MIDINote == *a.MIDINote {
 			at++
 		}
 		if at-i >= 3 {

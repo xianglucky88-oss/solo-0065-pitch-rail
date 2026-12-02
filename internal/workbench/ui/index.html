@@ -42,6 +42,44 @@
           <p>等待处理结果</p>
         </section>
       </div>
+      <section id="practice" aria-label="话筒练习" aria-live="polite">
+        <h2>话筒练习</h2>
+        <p class="hint">录音持续进行时即可看到刚唱过的音高；位置按设备采到的样点标记，证据不足的位置显示待定。停录后用实际采到的声音生成最终连续音符并可点听。</p>
+        <div class="toolbar">
+          <button id="mic-start" type="button">开始话筒练习</button>
+          <button id="mic-stop" type="button" disabled>停录并出结果</button>
+          <button id="sim-toggle" type="button">演练模式：关</button>
+          <span id="mic-status" role="status"></span>
+        </div>
+        <div id="sim-controls" class="sim-controls" hidden>
+          <p class="hint">演练模式把同一份单声道校样（WAV）分成大小不等的批次送入实时入口，可安排一批迟到并标出一段丢失源帧。</p>
+          <div class="inline">
+            <label>校样 WAV<input type="file" id="sim-wav" accept=".wav,audio/wav"></label>
+            <label>迟到批次序号（0 起）<input type="number" id="sim-late" min="0" value="3" step="1"></label>
+            <label>迟到毫秒<input type="number" id="sim-late-ms" min="0" value="1200" step="50"></label>
+          </div>
+          <div class="inline">
+            <label>丢失源帧起点 (ms)<input type="number" id="sim-loss-start" min="0" value="600" step="20"></label>
+            <label>丢失源帧终点 (ms)<input type="number" id="sim-loss-end" min="0" value="760" step="20"></label>
+          </div>
+        </div>
+        <div id="live-panel" hidden>
+          <div class="live-meta">
+            <output id="live-counters"></output>
+          </div>
+          <canvas id="live-canvas" width="840" height="240" aria-label="实时音高画面"></canvas>
+          <div class="legend">
+            <span class="key confirmed">已确认音高</span>
+            <span class="key silent">实际静音</span>
+            <span class="key pending">待定（证据不足）</span>
+            <span class="key gap">缺声（源帧丢失）</span>
+          </div>
+          <div class="scroll">
+            <table id="live-table"><thead><tr><th>帧</th><th>时间 (s)</th><th>状态</th><th>音高</th><th>设备样点区间</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+        <div id="final-panel" hidden></div>
+      </section>
     </main>
     <script type="module" src="/app.js"></script>
   </body>

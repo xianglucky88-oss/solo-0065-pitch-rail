@@ -150,6 +150,71 @@ a {
   color:#ffb9a7;
 }
 
+#practice {
+  margin-top:1.2rem;
+}
+
+.hint {
+  color:#c6d0cc;
+  font-size:.92rem;
+}
+
+.sim-controls {
+  border:1px dashed #59696e;
+  border-radius:.5rem;
+  padding:.8rem;
+  margin-bottom:1rem;
+}
+
+.live-meta {
+  margin-bottom:.6rem;
+}
+
+.live-meta output {
+  font-size:.92rem;
+  color:#c7dce5;
+}
+
+.legend {
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin:.5rem 0 1rem;
+  font-size:.88rem;
+}
+
+.key::before {
+  content:"";
+  display:inline-block;
+  width:.8rem;
+  height:.8rem;
+  border-radius:.2rem;
+  margin-right:.35rem;
+  vertical-align:middle;
+}
+
+.key.confirmed::before { background:#9bd9ee; }
+.key.silent::before { background:#8a979c; }
+.key.pending::before { background:#c9a14a; }
+.key.gap::before { background:#e0694f; }
+
+.status-cell {
+  font-weight:600;
+}
+
+.st-confirmed .status-cell { color:#9bd9ee; }
+.st-silent .status-cell { color:#8a979c; }
+.st-pending .status-cell { color:#c9a14a; }
+.st-gap .status-cell { color:#e0694f; }
+
+.gap-summary {
+  color:#ffb9a7;
+}
+
+#final-panel h4 {
+  margin-top:1.2rem;
+}
+
 output {
   font-variant-numeric:tabular-nums;
 }

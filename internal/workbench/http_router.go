@@ -17,6 +17,11 @@ func Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/demo", func(w http.ResponseWriter, r *http.Request) { reply(w, http.StatusOK, demo()) })
 	mux.HandleFunc("POST /api/run", runHTTP)
+	mux.HandleFunc("POST /api/live/start", liveStartHTTP)
+	mux.HandleFunc("POST /api/live/chunk", liveChunkHTTP)
+	mux.HandleFunc("POST /api/live/loss", liveLossHTTP)
+	mux.HandleFunc("POST /api/live/snapshot", liveSnapshotHTTP)
+	mux.HandleFunc("POST /api/live/finish", liveFinishHTTP)
 	mux.Handle("GET /", http.FileServer(http.FS(ui)))
 	return mux
 }
