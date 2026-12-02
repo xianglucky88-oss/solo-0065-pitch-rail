@@ -10,7 +10,8 @@ export function bindAsset(target, read, set, process, report) {
       for (let i = 0; i < bytes.length; i += 8192) text += String.fromCharCode(...bytes.subarray(i, i + 8192));
       const req = {
         ...read(),
-        wav: btoa(text)
+        wav: btoa(text),
+        name: file.name
       };
       set(req);
       await process(req);

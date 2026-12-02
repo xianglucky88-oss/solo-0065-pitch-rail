@@ -38,10 +38,7 @@ async function process(input) {
   try {
     const data = await run(input);
     if (id !== revision) return;
-    present(target, data, input, replacement => {
-      set(replacement);
-      return process(replacement);
-    });
+    present(target, data, input, { report });
     output = data;
     save.disabled = false;
     message('处理完成');

@@ -12,6 +12,16 @@ func run(r request) (result, error) {
 	if err != nil {
 		return result{}, err
 	}
+	source, err := sourceInfoFromWAV(r.WAV, r.Name)
+	if err != nil {
+		return result{}, err
+	}
 	frames := analyze(resample(mono(c.data, f), f.rate), r)
-	return result{frames, intervals(frames, float64(r.HopMS)/1000), export(frames)}, nil
+	out := result{
+		Frames: frames,
+		Notes:  intervals(frames, float64(r.HopMS)/1000),
+		CSV:    export(frames),
+		Source: &source,
+	}
+	return out, nil
 }

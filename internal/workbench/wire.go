@@ -7,9 +7,11 @@ type request struct {
 	High      float64 `json:"high"`
 	Threshold float64 `json:"threshold"`
 	HopMS     int     `json:"hopMs"`
+	Name      string  `json:"name,omitempty"`
 }
 type result struct {
-	Frames []Frame `json:"frames"`
-	Notes  []Note  `json:"notes"`
-	CSV    []byte  `json:"csv"`
+	Frames []Frame     `json:"frames"`
+	Notes  []Note      `json:"notes"`
+	CSV    []byte      `json:"csv"`
+	Source *SourceInfo `json:"source,omitempty"`
 }
